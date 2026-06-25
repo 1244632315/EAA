@@ -8,50 +8,75 @@ Extract Anything for Astronomy (EAA) adapts the Segment Anything Model (SAM) int
 
 ![EAA concept figure](figs/eaa.png)
 
-## Key Points From The Paper
+The summary below highlights the intended scope of the framework, its reported strengths, and the two demo workflows included in this release.
 
 - EAA is designed as a unified source extraction framework instead of a method tied to a single instrument, band, or imaging condition.
 - The framework combines two complementary workflows: point-prompt interactive extraction and full-image automatic instance extraction.
 - The target use case is broad cross-band generalization, including ultraviolet, visible-light, radio, and millimeter-wave data.
 - Reported strengths include improved deblending, stronger perceptual extraction behavior, and robust extraction across representative observing conditions.
-- On CANDELS, the paper reports nearly `80%` completeness for sources with `H < 27 AB`.
-- On GALEX ultraviolet data, the paper reports more than `95%` completeness for sources with `NUV < 21`.
-- On ground-based visible-light observations, the paper reports more than `90%` completeness for sources with `Gaia-G < 12`.
-- On FIRST radio data, the paper reports more than `95%` completeness for sources with `FPEAK > 5`.
-- Compared with SExtractor, Morpheus, and vanilla SAM, EAA emphasizes broader functionality together with stronger deblending and perceptual extraction capability.
-- The main limitation highlighted in the abstract is lower faint-source detection sensitivity than SExtractor.
+
+The following figures provide a quick visual overview of the framework behavior. The comparison highlights how EAA differs from classical astronomical pipelines and Morpheus, while the example extractions illustrate the point-prompt and automatic extraction workflows used in the demo notebook.
+
+### Comparison with Classical Methods
+
+The figure below shows a qualitative comparison between classical astronomical pipelines, Morpheus, and the proposed EAA framework. EAA is intended to provide cleaner instance-level extraction, stronger deblending, and more perceptually coherent source boundaries across diverse astronomical scenes.
+
+![Qualitative comparison between classical astronomical pipelines, Morpheus, and EAA](figs/comparison.jpg)
+
+### Example Extractions
+
+The following qualitative examples are copied from the notebook outputs and also stored in `figs/` for direct display in this README.
+
+#### Point-Prompt Extraction
+
+![Point-prompt extraction result](figs/04700_189.033304_62.173834_point_prompt.png)
+
+#### Automatic Instance Extraction
+
+![Automatic instance extraction result](figs/04700_189.033304_62.173834_automatic_instances.png)
 
 
 ## What Is Included
 
 - `eaa_minimal_demo.ipynb`: the only notebook you need for the release demo
 - `eaa_demo_utils.py`: local helper functions used by the notebook
-- `weights/latest.pt`: the runnable checkpoint used by the demo
+- `weights/`: target directory for the downloadable EAA checkpoint
 - `data/sample_images/*.tif`: four default RGB sample patches
 - `figs/eaa.png`: the EAA concept figure
 - `figs/*_point_prompt.png` and `figs/*_automatic_instances.png`: example extraction results copied from `outputs/`
 - `figs/comparison.jpg`: qualitative comparison between classical astronomical pipelines, Morpheus, and EAA
-- `figs/cosmos.png`, `figs/egs.png`, `figs/goodsn.png`, `figs/uds.png`, and `figs/goodss.png`: instance-level extraction data products for five survey fields
+- `figs/goodsn.png`: GOODS-N instance-level extraction data product example
 - `vendor/micro_sam` and `vendor/torch_em`: local source copies required by the notebook
 - `outputs/`: generated preview figures from the default sample images
 
-## Default Checkpoint
+## Checkpoint Download
 
-The notebook uses the local checkpoint:
+Download the EAA checkpoint from Google Drive:
+
+- [latest.pt](https://drive.google.com/file/d/1Ey3IhSaNwzhImPOF0TsRE1TW4bepaJSo/view?usp=drive_link)
+
+Then place it at:
 
 ```text
 weights/latest.pt
 ```
 
-## Default Demo Data
+## Demo Data
 
-The notebook uses RGB galaxy cutouts copied into:
+The notebook uses four default RGB galaxy cutouts copied into:
 
 ```text
 data/sample_images
 ```
 
-Each image is a `513 x 513` centered target patch, so the point-prompt extraction demo uses the image center by default.
+Each image is a `513 x 513` centered target patch, so the point-prompt extraction demo uses the image center by default. The default files are:
+
+- `00284_189.201700_62.109167.tif`
+- `00912_189.134955_62.126149.tif`
+- `04700_189.033304_62.173834.tif`
+- `15936_189.116165_62.246970.tif`
+
+You can replace them with any other RGB patch files by copying them into `data/sample_images` and editing `SAMPLE_NAMES` in the notebook.
 
 ## What The Notebook Demonstrates
 
@@ -72,64 +97,13 @@ eaa_minimal_demo.ipynb
 The notebook is designed to run on CPU or CUDA. It will choose CUDA automatically when available.
 It prepends `vendor` to `sys.path`, so it uses the local bundled source code instead of importing from the repository root.
 
-## Default Sample Images
-
-The notebook starts from these four files:
-
-- `00284_189.201700_62.109167.tif`
-- `00912_189.134955_62.126149.tif`
-- `04700_189.033304_62.173834.tif`
-- `15936_189.116165_62.246970.tif`
-
-You can replace them with any other RGB patch files by copying them into `data/sample_images` and editing `SAMPLE_NAMES` in the notebook.
-
-## Qualitative Comparison
-
-The figure below shows a qualitative comparison between classical astronomical pipelines, Morpheus, and the proposed EAA framework. EAA is intended to provide cleaner instance-level extraction, stronger deblending, and more perceptually coherent source boundaries across diverse astronomical scenes.
-
-![Qualitative comparison between classical astronomical pipelines, Morpheus, and EAA](figs/comparison.jpg)
-
 ## Data Products
 
-The `figs/` directory also includes instance-level extraction data products for five survey fields. These figures provide qualitative demonstrations of EAA automatic extraction on full astronomical scenes.
+The demo README includes one instance-level extraction data product example from the GOODS-N field.
 
-- `cosmos`: COSMOS field
-- `egs`: EGS field
-- `goodsn`: GOODS-N field
-- `uds`: UDS field
-- `goodss`: GOODS-S field
-
-### COSMOS
-
-![COSMOS instance-level extraction data product](figs/cosmos.png)
-
-### EGS
-
-![EGS instance-level extraction data product](figs/egs.png)
-
-### GOODS-N
+### GOODS-N Example
 
 ![GOODS-N instance-level extraction data product](figs/goodsn.png)
-
-### UDS
-
-![UDS instance-level extraction data product](figs/uds.png)
-
-### GOODS-S
-
-![GOODS-S instance-level extraction data product](figs/goodss.png)
-
-## Example Extractions
-
-The following qualitative examples are copied from the notebook outputs and also stored in `figs/` for direct display in this README.
-
-### Point-Prompt Extraction
-
-![Point-prompt extraction result](figs/04700_189.033304_62.173834_point_prompt.png)
-
-### Automatic Instance Extraction
-
-![Automatic instance extraction result](figs/04700_189.033304_62.173834_automatic_instances.png)
 
 ## Citation
 
